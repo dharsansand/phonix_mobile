@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { updateTokens, logOut } from "../authSlice";
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "https://phonix-mobile.onrender.com/api",
+  baseUrl: "https://phonix-mobile-8iv4.onrender.com/api",
   // baseUrl: "http://localhost:5000/api",
   prepareHeaders: (headers, { getState }) => {
     const token =
