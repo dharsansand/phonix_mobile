@@ -16,6 +16,7 @@ export class UsersController {
     return this.usersService.getMe(req.user.sub);
   }
 
+  @UseGuards(AuthGuard)
   @Get()
   getAllUsers() {
     return this.usersService.findAll();

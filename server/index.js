@@ -1,3 +1,4 @@
+require('dotenv').config();
 const babelRegister = require('@babel/register');
 const register = babelRegister.default || babelRegister;
 

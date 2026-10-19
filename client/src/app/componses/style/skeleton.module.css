@@ -1,0 +1,515 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PHONIX MOBILE — Skeleton Loader Styles
+   Premium shimmer-based loading skeletons
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── Shimmer Keyframe ── */
+@keyframes shimmer {
+  0%   { background-position: -700px 0; }
+  100% { background-position:  700px 0; }
+}
+
+/* ── Base Skeleton Element — applied via className composition ── */
+.skeletonBase {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04)  0%,
+    rgba(0, 210, 255, 0.10)   40%,
+    rgba(0, 180, 230, 0.16)   50%,
+    rgba(0, 210, 255, 0.10)   60%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 700px 100%;
+  animation: shimmer 1.8s infinite linear;
+  border-radius: 8px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRODUCT SECTION SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.productSectionSkeleton {
+  padding: 60px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.skeletonSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.skeletonHeadingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonTagLine {
+  composes: skeletonBase;
+  width: 160px;
+  height: 16px;
+  border-radius: 30px;
+}
+
+.skeletonH2 {
+  composes: skeletonBase;
+  width: 320px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.skeletonTabRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.skeletonTabPill {
+  composes: skeletonBase;
+  width: 100px;
+  height: 34px;
+  border-radius: 30px;
+}
+
+.skeletonCarouselTrack {
+  display: flex;
+  gap: 24px;
+  overflow: hidden;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRODUCT CARD SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.productCardSkeleton {
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(0, 210, 255, 0.10);
+  border-radius: 20px;
+  padding: 16px;
+  width: 270px;
+  min-width: 270px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonImageBlock {
+  composes: skeletonBase;
+  width: 100%;
+  height: 190px;
+  border-radius: 14px;
+}
+
+.skeletonBadge {
+  composes: skeletonBase;
+  width: 70px;
+  height: 18px;
+  border-radius: 30px;
+}
+
+.skeletonTitle {
+  composes: skeletonBase;
+  width: 85%;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.skeletonTitleShort {
+  composes: skeletonBase;
+  width: 55%;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skeletonVariantRow {
+  display: flex;
+  gap: 8px;
+}
+
+.skeletonVariantPill {
+  composes: skeletonBase;
+  width: 60px;
+  height: 24px;
+  border-radius: 30px;
+}
+
+.skeletonQtyRow {
+  composes: skeletonBase;
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.skeletonBottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.skeletonPrice {
+  composes: skeletonBase;
+  width: 80px;
+  height: 26px;
+  border-radius: 6px;
+}
+
+.skeletonCartBtn {
+  composes: skeletonBase;
+  width: 72px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CART PAGE SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.cartSkeletonWrapper {
+  padding: 32px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .cartSkeletonWrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cartItemsSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cartItemSkeleton {
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(0, 210, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.cartItemImageSkeleton {
+  composes: skeletonBase;
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.cartItemInfoSkeleton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonLine {
+  composes: skeletonBase;
+  height: 16px;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.skeletonLineShort {
+  composes: skeletonBase;
+  width: 50%;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.cartSummarySkeleton {
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(0, 210, 255, 0.10);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: fit-content;
+}
+
+.skeletonSummaryTitle {
+  composes: skeletonBase;
+  width: 150px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.skeletonSummaryRow {
+  composes: skeletonBase;
+  width: 100%;
+  height: 16px;
+  border-radius: 6px;
+}
+
+.skeletonCheckoutBtn {
+  composes: skeletonBase;
+  width: 100%;
+  height: 50px;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ORDERS PAGE SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.ordersSkeletonWrapper {
+  padding: 32px 20px;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.orderCardSkeleton {
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(0, 210, 255, 0.08);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.orderCardTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.skeletonOrderId {
+  composes: skeletonBase;
+  width: 180px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.skeletonStatusBadge {
+  composes: skeletonBase;
+  width: 90px;
+  height: 26px;
+  border-radius: 30px;
+}
+
+.skeletonOrderMeta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.skeletonMetaChip {
+  composes: skeletonBase;
+  width: 110px;
+  height: 16px;
+  border-radius: 6px;
+}
+
+.skeletonDivider {
+  background: rgba(0, 210, 255, 0.07);
+  height: 1px;
+  width: 100%;
+}
+
+.skeletonOrderItem {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.skeletonOrderItemImg {
+  composes: skeletonBase;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.skeletonOrderItemInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   WISHLIST PAGE SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.wishlistSkeletonWrapper {
+  padding: 32px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wishlistSkeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.wishlistCardSkeleton {
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(0, 210, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wishlistImgSkeleton {
+  composes: skeletonBase;
+  width: 100%;
+  height: 170px;
+  border-radius: 12px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CATALOGUE GRID SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.catalogueSkeletonWrapper {
+  padding: 28px 20px 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.catalogueSkeletonToolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.skeletonSearchBar {
+  composes: skeletonBase;
+  flex: 1;
+  min-width: 220px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.skeletonFilterBtn {
+  composes: skeletonBase;
+  width: 110px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.catalogueSkeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.catalogueCardSkeleton {
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(0, 210, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.catalogueImgSkeleton {
+  composes: skeletonBase;
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ADMIN TABLE SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.adminTableSkeleton {
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(0, 210, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.skeletonTableHeader {
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 210, 255, 0.07);
+}
+
+.skeletonTableHeaderCell {
+  composes: skeletonBase;
+  flex: 1;
+  height: 16px;
+  border-radius: 6px;
+}
+
+.skeletonTableRow {
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 210, 255, 0.04);
+  align-items: center;
+}
+
+.skeletonTableCell {
+  composes: skeletonBase;
+  flex: 1;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skeletonTableImgCell {
+  composes: skeletonBase;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PAGE HEADER SKELETON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.pageHeaderSkeleton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  margin-bottom: 8px;
+}
+
+.skeletonPageTitle {
+  composes: skeletonBase;
+  width: 220px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.skeletonBreadcrumbItem {
+  composes: skeletonBase;
+  width: 70px;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skeletonBreadcrumbSep {
+  composes: skeletonBase;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+}

@@ -1097,14 +1097,14 @@ export class ProductService {
   }
 
   async findOne(id) {
-    const banner = await this.productModel.findOne({
+    const product = await this.productModel.findOne({
       _id: id,
       isdelete: false,
     });
-    if (!banner) {
+    if (!product) {
       throw new NotFoundException('product not found');
     }
-    return banner;
+    return product;
   }
 
   async update(id, updateData) {
@@ -1126,6 +1126,11 @@ export class ProductService {
     if (!deleted) {
       throw new NotFoundException('product not found');
     }
+    // Also soft-delete all stock records associated with this product
+    await this.stockModel.updateMany(
+      { product: id },
+      { isdelete: true },
+    );
     return { message: 'product deleted successfully' };
   }
 

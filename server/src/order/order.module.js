@@ -6,6 +6,9 @@ import { orderSchema } from './order.schema';
 import { StockSchema } from '../stock/stock.schema';
 import { cartSchema } from '../cart/cart.schema';
 
+import { UsersModule } from '../users/users.module';
+import { CustomerModule } from '../customer/customer.module';
+
 @Module({
   imports: [
     MongooseModule.forFeature([
@@ -13,6 +16,8 @@ import { cartSchema } from '../cart/cart.schema';
       { name: 'Stock', schema: StockSchema },
       { name: 'Cart', schema: cartSchema },
     ]),
+    UsersModule,
+    CustomerModule,
   ],
   controllers: [OrderController],
   providers: [OrderService],

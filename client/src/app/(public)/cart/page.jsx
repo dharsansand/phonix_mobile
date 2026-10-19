@@ -21,6 +21,7 @@ import {
   useRemoveFromCartMutation,
   useClearCartMutation,
 } from "../../store/api/cartApi";
+import { CartSkeleton } from "../../componses/SkeletonLoader";
 
 export default function CartPage() {
   const router = useRouter();
@@ -65,6 +66,11 @@ export default function CartPage() {
     }
     return guestCart;
   }, [customerId, dbCartResponse, guestCart]);
+
+  // 🟢 Show skeleton while client hydrates or DB cart loads
+  if (!isClientLoaded || (customerId && isDbCartLoading)) {
+    return <CartSkeleton itemCount={3} />;
+  }
 
   // 🟢 4. UPDATE QUANTITY
   const handleQtyChange = async (item, delta) => {

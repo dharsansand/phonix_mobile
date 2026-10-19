@@ -1,7 +1,7 @@
-// auth.guard.js
 import {
   Injectable,
   UnauthorizedException,
+  ForbiddenException,
   Dependencies,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
@@ -31,11 +31,18 @@ export class AuthGuard {
         secret: ACCESS_SECRET,
       });
 
+      if (payload.role && payload.role !== 'admin') {
+        throw new ForbiddenException('Access denied: Admin privileges required');
+      }
+
       request.user = payload;
       request.userId = payload.sub || payload.id;
 
       return true;
     } catch (err) {
+      if (err instanceof ForbiddenException) {
+        throw err;
+      }
       if (err.name === 'TokenExpiredError') {
         throw new UnauthorizedException('Token expired');
       }

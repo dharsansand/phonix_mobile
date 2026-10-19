@@ -26,6 +26,7 @@ import {
   useGetWishlistQuery,
   useToggleWishlistMutation,
 } from "../store/api/wishlistApi";
+import { ProductSectionSkeleton } from "./SkeletonLoader";
 
 // 🟢 Single Product Card Component
 function ProductCard({ product, categoryName, customerId, dbWishlistItems }) {
@@ -467,18 +468,7 @@ export default function ProductSection() {
   }, [isPaused, displayProducts.length, handleScroll]);
 
   if (isLoading) {
-    return (
-      <section className={styles.sectionWrapper}>
-        <div
-          className={styles.container}
-          style={{ textAlign: "center", padding: "4rem 0" }}
-        >
-          <p style={{ color: "#00d2ff", fontWeight: 700 }}>
-            Loading Phonix Mobile Products & Spares...
-          </p>
-        </div>
-      </section>
-    );
+    return <ProductSectionSkeleton count={4} />;
   }
 
   return (

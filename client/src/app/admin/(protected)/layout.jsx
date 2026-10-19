@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useGetMeQuery } from "../../store/api/userApi";
 import { logOut } from "../../store/authSlice";
 import styles from "./sidebar.module.css";
+import { AdminTableSkeleton } from "../../componses/SkeletonLoader";
 
 const Icons = {
   Home: () => (
@@ -199,15 +200,18 @@ export default function ProtectedLayout({ children }) {
       <div
         style={{
           display: "flex",
+          flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
           height: "100vh",
-          background: "var(--space-cadet)",
-          color: "var(--tan)",
-          fontSize: "1.1rem",
+          background: "#030a14",
+          gap: "24px",
+          padding: "40px 20px",
         }}
       >
-        <p>Verifying session...</p>
+        <div style={{ width: "100%", maxWidth: "900px" }}>
+          <AdminTableSkeleton rows={6} columns={4} showImage={true} />
+        </div>
       </div>
     );
   }

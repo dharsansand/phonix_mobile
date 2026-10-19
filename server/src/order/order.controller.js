@@ -8,9 +8,12 @@ import {
   Param,
   Query,
   Dependencies,
+  UseGuards,
   Bind,
 } from '@nestjs/common';
 import { OrderService } from './order.service';
+import { AuthGuard } from '../users/auth.guard';
+import { CustomerAuthGuard } from '../customer/customer-auth.guard';
 
 @Controller('order')
 @Dependencies(OrderService)
@@ -27,6 +30,7 @@ export class OrderController {
   }
 
   // 🟢 2. Admin: Get All Orders (GET /order?page=1&limit=10&status=placed)
+  @UseGuards(AuthGuard)
   @Get()
   @Bind(Query())
   getAllOrders(query) {
@@ -34,6 +38,7 @@ export class OrderController {
   }
 
   // 🟢 3. Customer: Get My Orders (GET /order/customer/:customerId)
+  @UseGuards(CustomerAuthGuard)
   @Get('customer/:customerId')
   @Bind(Param('customerId'))
   getCustomerOrders(customerId) {
@@ -48,6 +53,7 @@ export class OrderController {
   }
 
   // 🟢 5. Admin: Update Order Status & Payment (PATCH /order/status/:id)
+  @UseGuards(AuthGuard)
   @Patch('status/:id')
   @Bind(Param('id'), Body())
   updateOrderStatus(id, body) {
@@ -55,6 +61,7 @@ export class OrderController {
   }
 
   // 🟢 6. Admin: Soft Delete Order (DELETE /order/:id)
+  @UseGuards(AuthGuard)
   @Delete(':id')
   @Bind(Param('id'))
   deleteOrder(id) {

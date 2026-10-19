@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import ServiceDetailClient from "./ServiceDetailClient";
 
-const API_BASE_URL = "https://phonix-mobile-8iv4.onrender.com/api";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://phonix-mobile-8iv4.onrender.com/api";
 
 // 🟢 Helper function to fetch data (Used by both Metadata and Page)
 // Next.js automatically deduplicates these requests, so it's efficient.

@@ -18,6 +18,7 @@ import {
 } from "react-icons/hi";
 import styles from "./orders.module.css";
 import { useGetCustomerOrdersQuery } from "../../store/api/orderApi";
+import { OrdersSkeleton } from "../../componses/SkeletonLoader";
 
 export default function MyOrdersPage() {
   const router = useRouter();
@@ -90,13 +91,8 @@ export default function MyOrdersPage() {
     }
   };
 
-  if (!isClientLoaded) {
-    return (
-      <div className={styles.centerBox}>
-        <div className={styles.spinner} />
-        <p>Loading Orders...</p>
-      </div>
-    );
+  if (!isClientLoaded || isLoading) {
+    return <OrdersSkeleton count={3} />;
   }
 
   // Not Logged In View

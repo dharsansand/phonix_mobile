@@ -3,6 +3,8 @@ import {
   Dependencies,
   UnauthorizedException,
   ForbiddenException,
+  NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import bcrypt from 'bcryptjs';

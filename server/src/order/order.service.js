@@ -20,9 +20,23 @@ export class OrderService {
   }
 
   // 🟢 Helper to generate unique human-readable order ID
-  generateOrderId() {
-    const random = Math.floor(100000 + Math.random() * 900000);
-    return `KC-${random}`;
+  async generateOrderId() {
+    let orderId = '';
+    let exists = true;
+    let attempts = 0;
+    while (exists && attempts < 10) {
+      const random = Math.floor(100000 + Math.random() * 900000);
+      orderId = `KC-${random}`;
+      const found = await this.orderModel.findOne({ orderId }).lean();
+      if (!found) {
+        exists = false;
+      }
+      attempts++;
+    }
+    if (exists) {
+      orderId = `KC-${Date.now().toString().slice(-6)}${Math.floor(10 + Math.random() * 90)}`;
+    }
+    return orderId;
   }
 
   // 🟢 1. CREATE NEW ORDER (Place Order)
@@ -31,10 +45,6 @@ export class OrderService {
       customerId,
       items,
       deliveryAddress,
-      subtotal,
-      deliveryFee = 0,
-      tax = 0,
-      totalAmount,
       paymentMethod = 'cod',
     } = orderData;
 
@@ -46,12 +56,61 @@ export class OrderService {
       throw new BadRequestException('Valid delivery address is required');
     }
 
-    const orderId = this.generateOrderId();
+    // Server-side verification of items, prices, and stock
+    const verifiedItems = [];
+    let serverSubtotal = 0;
+
+    for (const it of items) {
+      const qty = Math.max(1, Number(it.quantity || 1));
+      let itemPrice = Number(it.price || 0);
+
+      if (it.stockId) {
+        const stockRecord = await this.stockModel.findById(it.stockId);
+        if (!stockRecord) {
+          throw new BadRequestException(
+            `Stock item "${it.name || it.stockId}" is no longer available.`,
+          );
+        }
+        if (stockRecord.quantity < qty) {
+          throw new BadRequestException(
+            `Insufficient stock for "${it.name || 'item'}". Only ${stockRecord.quantity} left in stock.`,
+          );
+        }
+        if (stockRecord.price !== undefined && stockRecord.price !== null) {
+          itemPrice = Number(stockRecord.price);
+        }
+      }
+
+      const itemTotal = itemPrice * qty;
+      serverSubtotal += itemTotal;
+
+      verifiedItems.push({
+        productId: it.productId,
+        stockId: it.stockId,
+        variantId: it.variantId || null,
+        name: it.name,
+        slug: it.slug || '',
+        colour: it.colour || '',
+        capacity: it.capacity || '',
+        unit: it.unit || 'no',
+        image: it.image || '',
+        price: itemPrice,
+        quantity: qty,
+        totalPrice: itemTotal,
+      });
+    }
+
+    // Calculate delivery fee and GST on server side
+    const serverDeliveryFee = serverSubtotal > 1500 || serverSubtotal === 0 ? 0 : 99;
+    const serverTax = Math.round(serverSubtotal * 0.05);
+    const serverTotalAmount = serverSubtotal + serverDeliveryFee + serverTax;
+
+    const orderId = await this.generateOrderId();
 
     const newOrder = new this.orderModel({
       orderId,
       customerId: customerId || null,
-      items,
+      items: verifiedItems,
       deliveryAddress: {
         name: deliveryAddress.name,
         phone: deliveryAddress.phone,
@@ -62,10 +121,10 @@ export class OrderService {
         state: deliveryAddress.state || 'Tamil Nadu',
         pincode: deliveryAddress.pincode,
       },
-      subtotal: Number(subtotal),
-      deliveryFee: Number(deliveryFee),
-      tax: Number(tax),
-      totalAmount: Number(totalAmount),
+      subtotal: serverSubtotal,
+      deliveryFee: serverDeliveryFee,
+      tax: serverTax,
+      totalAmount: serverTotalAmount,
       paymentMethod,
       paymentStatus: paymentMethod === 'cod' ? 'pending' : 'paid',
       orderStatus: 'placed',
@@ -73,13 +132,14 @@ export class OrderService {
 
     const savedOrder = await newOrder.save();
 
-    // Decrement stock in Stock collection
+    // Decrement stock atomically
     try {
-      for (const it of items) {
+      for (const it of verifiedItems) {
         if (it.stockId) {
-          await this.stockModel.findByIdAndUpdate(it.stockId, {
-            $inc: { quantity: -Number(it.quantity || 1) },
-          });
+          await this.stockModel.findOneAndUpdate(
+            { _id: it.stockId, quantity: { $gte: it.quantity } },
+            { $inc: { quantity: -it.quantity } },
+          );
         }
       }
     } catch (stockErr) {

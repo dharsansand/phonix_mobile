@@ -7,23 +7,10 @@ import Loader from "@/app/componses/Loader";
 import Footer from "../componses/Footer";
 
 export default function PublicLayout({ children }) {
-  const [loading, setLoading] = useState(true);
   const pathname = usePathname();
 
   // Check if currently on /login page
   const isLoginPage = pathname === "/login";
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) {
-    return <Loader />;
-  }
 
   if (isLoginPage) {
     return (

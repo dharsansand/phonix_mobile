@@ -146,6 +146,7 @@ export default function HomePage() {
       />
 
       <Banner />
+      <ProductSection />
       <AboutSection />
       <WhyChooseUs />
       <TestimonialsSection />

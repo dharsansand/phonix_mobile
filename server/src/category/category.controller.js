@@ -4,52 +4,51 @@ import {
   Post,
   Put,
   Delete,
-  Patch,
   Body,
   Param,
-  UseInterceptors,
-  UploadedFile,
-  BadRequestException,
   Dependencies,
-  Bind, } from '@nestjs/common';
+  Bind,
+  UseGuards,
+} from '@nestjs/common';
 import { CategoryService } from './category.service.js';
+import { AuthGuard } from '../users/auth.guard.js';
 
-  @Controller('category')
-  @Dependencies(CategoryService)
+@Controller('category')
+@Dependencies(CategoryService)
 export class CategoryController {
+  constructor(categoryService) {
+    this.categoryService = categoryService;
+  }
 
-      constructor(categoryService){
-           this.categoryService = categoryService;
-      }
-        @Post()
-        @Bind(Body())
-          async createCategory(body) {
-            return await this.categoryService.create(body);
-          }
+  @UseGuards(AuthGuard)
+  @Post()
+  @Bind(Body())
+  async createCategory(body) {
+    return await this.categoryService.create(body);
+  }
 
-            
   @Get()
-  async getAllBanners() {
+  async getAllCategories() {
     return await this.categoryService.findAll();
   }
 
-
   @Get(':id')
   @Bind(Param('id'))
-  async getSingleBanner(id) {
+  async getSingleCategory(id) {
     return await this.categoryService.findOne(id);
   }
 
+  @UseGuards(AuthGuard)
   @Put(':id')
   @Bind(Param('id'), Body())
-  async updateBanner(id, body) {
+  async updateCategory(id, body) {
     return await this.categoryService.update(id, body);
   }
 
+  @UseGuards(AuthGuard)
   @Delete(':id')
   @Bind(Param('id'))
-  async deleteBanner(id) {
+  async deleteCategory(id) {
     return await this.categoryService.delete(id);
   }
-
 }

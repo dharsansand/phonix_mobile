@@ -20,6 +20,7 @@ import {
   useClearWishlistMutation,
 } from "../../store/api/wishlistApi";
 import { useAddToCartMutation } from "../../store/api/cartApi";
+import { WishlistSkeleton } from "../../componses/SkeletonLoader";
 
 export default function WishlistPage() {
   const router = useRouter();
@@ -177,12 +178,7 @@ export default function WishlistPage() {
 
   // Loading State
   if (!isClientLoaded || (customerId && isDbWishlistLoading)) {
-    return (
-      <div className={styles.loadingContainer}>
-        <div className={styles.spinner} />
-        <p>Loading Phonix Mobile Wishlist...</p>
-      </div>
-    );
+    return <WishlistSkeleton count={6} />;
   }
 
   // Empty State

@@ -6,6 +6,8 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { logOut } from "../store/authSlice";
+import { useGetCartItemsQuery } from "../store/api/cartApi";
+import { useGetWishlistQuery } from "../store/api/wishlistApi";
 import styles from "./style/heading.module.css";
 
 const NAV_ITEMS = [
@@ -63,22 +65,45 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const customerId = currentUser?.id || currentUser?._id;
+  const { data: dbCart } = useGetCartItemsQuery(customerId, {
+    skip: !customerId,
+  });
+  const { data: dbWishlist } = useGetWishlistQuery(customerId, {
+    skip: !customerId,
+  });
+
   const syncCounts = useCallback(() => {
     try {
-      const cart = JSON.parse(localStorage.getItem("cartItems") || "[]");
-      const totalCartQty = Array.isArray(cart)
-        ? cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0)
-        : 0;
-      setCartCount(totalCartQty);
+      if (customerId && dbCart) {
+        const items = dbCart?.items || dbCart?.cart?.items || [];
+        const totalQty = items.reduce(
+          (sum, item) => sum + (Number(item.quantity) || 1),
+          0,
+        );
+        setCartCount(totalQty);
+      } else {
+        const cart = JSON.parse(localStorage.getItem("cartItems") || "[]");
+        const totalCartQty = Array.isArray(cart)
+          ? cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0)
+          : 0;
+        setCartCount(totalCartQty);
+      }
 
-      const wishlist = JSON.parse(
-        localStorage.getItem("wishlistItems") || "[]",
-      );
-      setWishlistCount(Array.isArray(wishlist) ? wishlist.length : 0);
+      if (customerId && dbWishlist) {
+        const items =
+          dbWishlist?.items || (Array.isArray(dbWishlist) ? dbWishlist : []);
+        setWishlistCount(items.length);
+      } else {
+        const wishlist = JSON.parse(
+          localStorage.getItem("wishlistItems") || "[]",
+        );
+        setWishlistCount(Array.isArray(wishlist) ? wishlist.length : 0);
+      }
     } catch (e) {
       console.error(e);
     }
-  }, []);
+  }, [customerId, dbCart, dbWishlist]);
 
   useEffect(() => {
     syncCounts();

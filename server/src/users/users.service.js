@@ -16,8 +16,8 @@ export class UsersService {
     this.jwtService = jwtService;
   }
 
-async generateTokens(userId, email) {
-    const payload = { sub: userId, email };
+async generateTokens(userId, email, role = 'admin') {
+    const payload = { sub: userId, email, role };
 
     // Fallbacks guarantee the secret is NEVER undefined
     const accessSecret = process.env.ACCESS_SECRET || 'MY_SUPER_SECRET_ACCESS_KEY_123';
@@ -131,7 +131,7 @@ async generateTokens(userId, email) {
   }
 
   async findAll() {
-    return await this.userModel.find().exec();
+    return await this.userModel.find().select('-password -refreshToken').exec();
   }
 
   async findOne(id) {

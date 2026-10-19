@@ -12,7 +12,8 @@ import {
   Delete,
 } from '@nestjs/common';
 import { CustomerService } from './customer.service';
-import { AuthGuard } from '../users/auth.guard'; // Adjust relative path to your auth.guard
+import { AuthGuard } from '../users/auth.guard';
+import { CustomerAuthGuard } from './customer-auth.guard';
 
 @Controller('customer')
 @Dependencies(CustomerService)
@@ -36,11 +37,11 @@ export class CustomerController {
   }
 
   // 🟢 3. Current Authenticated Customer Profile
-  @UseGuards(AuthGuard)
+  @UseGuards(CustomerAuthGuard)
   @Get('me')
   @Bind(Req())
   getMe(req) {
-    return this.customerService.getMe(req.user.sub || req.userId);
+    return this.customerService.getMe(req.user.sub || req.userId || req.customerId);
   }
 
   // 🟢 4. Refresh Customer Token
@@ -49,11 +50,14 @@ export class CustomerController {
   refreshTokens(body) {
     return this.customerService.refreshTokens(body.userId, body.refreshToken);
   }
+
+  @UseGuards(CustomerAuthGuard)
   @Post('address/:customerId')
   @Bind(Param('customerId'), Body())
   saveAddress(customerId, body) {
     return this.customerService.saveAddress(customerId, body);
   }
+
   // 🟢 5. Customer Logout
   @Post('logout')
   @Bind(Body())
@@ -62,29 +66,34 @@ export class CustomerController {
   }
 
   // 🟢 6. Admin view of all customers
+  @UseGuards(AuthGuard)
   @Get()
   getAllCustomers() {
     return this.customerService.findAll();
   }
 
+  @UseGuards(AuthGuard)
   @Get(':id')
   @Bind(Param('id'))
   getCustomerById(id) {
     return this.customerService.findOne(id);
   }
 
+  @UseGuards(CustomerAuthGuard)
   @Patch('address/select/:customerId')
   @Bind(Param('customerId'), Body())
   selectAddress(customerId, body) {
     return this.customerService.selectAddress(customerId, body.addressId);
   }
 
+  @UseGuards(CustomerAuthGuard)
   @Get('address/:customerId')
   @Bind(Param('customerId'))
   getAddresses(customerId) {
     return this.customerService.getAddresses(customerId);
   }
 
+  @UseGuards(CustomerAuthGuard)
   @Delete('address/:customerId/:addressId')
   @Bind(Param('customerId'), Param('addressId'))
   deleteAddress(customerId, addressId) {

@@ -14,10 +14,13 @@ import {
   Bind,
   Req,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 import { ProductService } from './product.service.js';
+import { AuthGuard } from '../users/auth.guard.js';
+
 @Controller('product')
 @Dependencies(ProductService, CloudinaryService)
 export class ProductController {
@@ -31,6 +34,7 @@ export class ProductController {
     return await this.productService.findMainProduct(query);
   }
 
+  @UseGuards(AuthGuard)
   @Post(['upload', 'product'])
   @UseInterceptors(
     FileInterceptor('file', {
@@ -62,6 +66,7 @@ export class ProductController {
     };
   }
 
+  @UseGuards(AuthGuard)
   @Post()
   @Bind(Body())
   async createProduct(body) {
@@ -89,12 +94,14 @@ export class ProductController {
     return await this.productService.findOne(id);
   }
 
+  @UseGuards(AuthGuard)
   @Put(':id')
   @Bind(Param('id'), Body())
   async updateProduct(id, body) {
     return await this.productService.update(id, body);
   }
 
+  @UseGuards(AuthGuard)
   @Delete(':id')
   @Bind(Param('id'))
   async deleteProduct(id) {

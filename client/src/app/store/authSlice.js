@@ -32,6 +32,7 @@ const authSlice = createSlice({
 
       if (accessToken) {
         document.cookie = `accessToken=${accessToken}; path=/; max-age=604800; SameSite=Lax`;
+        document.cookie = `userRole=${state.role}; path=/; max-age=604800; SameSite=Lax`;
       }
     },
     updateTokens: (state, action) => {
@@ -41,6 +42,10 @@ const authSlice = createSlice({
 
       localStorage.setItem("accessToken", accessToken);
       localStorage.setItem("refreshToken", refreshToken);
+
+      if (accessToken) {
+        document.cookie = `accessToken=${accessToken}; path=/; max-age=604800; SameSite=Lax`;
+      }
     },
     logOut: (state) => {
       state.user = null;
@@ -55,6 +60,8 @@ const authSlice = createSlice({
 
       document.cookie =
         "accessToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      document.cookie =
+        "userRole=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
     },
   },
 });

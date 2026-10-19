@@ -5,13 +5,15 @@ import { CustomerService } from './customer.service';
 import { CustomerSchema } from './customer.schema';
 import { JwtModule } from '@nestjs/jwt';
 
+import { CustomerAuthGuard } from './customer-auth.guard';
+
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: 'Customer', schema: CustomerSchema }]),
     JwtModule.register({}),
   ],
   controllers: [CustomerController],
-  providers: [CustomerService],
-  exports: [CustomerService],
+  providers: [CustomerService, CustomerAuthGuard],
+  exports: [CustomerService, CustomerAuthGuard, JwtModule],
 })
 export class CustomerModule {}

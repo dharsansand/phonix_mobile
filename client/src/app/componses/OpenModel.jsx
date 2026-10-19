@@ -26,7 +26,7 @@ const OpenModel = ({
       centered
       onCancel={handleClose}
       width={width}
-      destroyOnHidden
+      destroyOnClose
       className={styles.customModal}
     >
       {children}

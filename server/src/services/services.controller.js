@@ -13,11 +13,13 @@ import {
   UseInterceptors,
   UploadedFile,
   BadRequestException,
+  UseGuards,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { ServiceService } from './services.service';
+import { AuthGuard } from '../users/auth.guard';
 
 @Controller('service')
 @Dependencies(ServiceService, CloudinaryService)
@@ -28,6 +30,7 @@ export class ServiceController {
   }
 
   // 🟢 Image Upload for Service Case Images
+  @UseGuards(AuthGuard)
   @Post(['upload', 'service'])
   @UseInterceptors(
     FileInterceptor('file', {
@@ -60,6 +63,7 @@ export class ServiceController {
   }
 
   // 🟢 POST /service (Create)
+  @UseGuards(AuthGuard)
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @Bind(Body())
@@ -81,6 +85,7 @@ export class ServiceController {
   }
 
   // 🟢 PUT /service/:id (Update)
+  @UseGuards(AuthGuard)
   @Put(':id')
   @Bind(Param('id'), Body())
   update(id, updateDto) {
@@ -88,6 +93,7 @@ export class ServiceController {
   }
 
   // 🟢 DELETE /service/:id (Soft Delete)
+  @UseGuards(AuthGuard)
   @Delete(':id')
   @Bind(Param('id'))
   remove(id) {

@@ -12,10 +12,12 @@ import {
   BadRequestException,
   Dependencies,
   Bind,
+  UseGuards,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { BannerService } from './banner.service.js';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
+import { AuthGuard } from '../users/auth.guard.js';
 
 @Controller('banner')
 @Dependencies(BannerService, CloudinaryService)
@@ -25,6 +27,7 @@ export class BannerController {
     this.cloudinaryService = cloudinaryService;
   }
 
+  @UseGuards(AuthGuard)
   @Post(['upload', 'banner'])
   @UseInterceptors(
     FileInterceptor('file', {
@@ -56,6 +59,7 @@ export class BannerController {
     };
   }
 
+  @UseGuards(AuthGuard)
   @Post()
   @Bind(Body())
   async createBanner(body) {
@@ -77,12 +81,14 @@ export class BannerController {
     return await this.bannerService.findOne(id);
   }
 
+  @UseGuards(AuthGuard)
   @Put(':id')
   @Bind(Param('id'), Body())
   async updateBanner(id, body) {
     return await this.bannerService.update(id, body);
   }
 
+  @UseGuards(AuthGuard)
   @Delete(':id')
   @Bind(Param('id'))
   async deleteBanner(id) {

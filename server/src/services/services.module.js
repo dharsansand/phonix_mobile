@@ -6,10 +6,13 @@ import { ServiceController } from './services.controller';
 import { ServiceService } from './services.service';
 import { ServiceSchema } from './services.schema';
 
+import { UsersModule } from '../users/users.module';
+
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: 'Service', schema: ServiceSchema }]),
     CloudinaryModule,
+    UsersModule,
   ],
   controllers: [ServiceController],
   providers: [ServiceService],

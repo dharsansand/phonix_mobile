@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import ProductCatalogueClient from "./ProductCatalogueClient";
+import { CatalogueGridSkeleton } from "../../componses/SkeletonLoader";
 
 // 🟢 1. Next.js SEO Metadata
 export const metadata = {
@@ -52,15 +53,7 @@ export default function ProductsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogueSchema) }}
       />
-      <Suspense
-        fallback={
-          <div
-            style={{ padding: "5rem", textAlign: "center", color: "#00d2ff" }}
-          >
-            Loading Phonix Mobile Products...
-          </div>
-        }
-      >
+      <Suspense fallback={<CatalogueGridSkeleton count={8} />}>
         <ProductCatalogueClient />
       </Suspense>
     </>

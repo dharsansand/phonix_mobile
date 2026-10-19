@@ -87,4 +87,16 @@ export class StockUpdateService {
     }
     return updated;
   }
+
+  async delete(id) {
+    const deleted = await this.stockUpdateModel.findByIdAndUpdate(
+      id,
+      { isdelete: true },
+      { new: true },
+    );
+    if (!deleted) {
+      throw new NotFoundException('StockUpdate not found');
+    }
+    return { message: 'Stock update deleted successfully' };
+  }
 }

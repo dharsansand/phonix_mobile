@@ -1,5 +1,6 @@
 const BASE_URL = "https://www.phonixmobile.store";
-const API_BASE_URL = "https://www.phonixmobile.store/api";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://phonix-mobile-8iv4.onrender.com/api";
 
 export default async function sitemap() {
   const currentDate = new Date().toISOString();

@@ -2,9 +2,11 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { updateTokens, logOut } from "../authSlice";
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://phonix-mobile-8iv4.onrender.com/api";
+
 const baseQuery = fetchBaseQuery({
-  baseUrl: "https://phonix-mobile-8iv4.onrender.com/api",
-  // baseUrl: "http://localhost:5000/api",
+  baseUrl: API_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
     const token =
       getState().auth.accessToken ||
@@ -40,8 +42,8 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
     if (refreshToken && userId) {
       // Choose the right refresh endpoint depending on user type
       const refreshUrl = isAdmin
-        ? "/users/refreshTokens" // Admin refresh route
-        : "/customer/refreshTokens"; // Customer refresh route (or same if unified)
+        ? "/users/refresh" // Admin refresh route
+        : "/customer/refresh"; // Customer refresh route
 
       const refreshResult = await baseQuery(
         {
