@@ -19,6 +19,7 @@ import {
 import { useSyncCartMutation } from "../../store/api/cartApi";
 import { useSyncWishlistMutation } from "../../store/api/wishlistApi";
 import { setCredentials } from "../../store/authSlice";
+import HoloMosaic from "./HoloMosaic";
 
 export default function CustomerAuthPage() {
   const router = useRouter();
@@ -184,7 +185,10 @@ export default function CustomerAuthPage() {
     <div className={styles.authWrapper}>
       <div className={styles.glowCircleTop} />
       <div className={styles.glowCircleBottom} />
-
+      <div className={styles.holoBg}>
+        <HoloMosaic />
+        <div className={styles.holoVignette} />
+      </div>
       <div
         className={`${styles.authContainer} ${isSignUp ? styles.activeSignUp : ""}`}
       >

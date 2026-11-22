@@ -67,10 +67,7 @@ export default function CartPage() {
     return guestCart;
   }, [customerId, dbCartResponse, guestCart]);
 
-  // 🟢 Show skeleton while client hydrates or DB cart loads
-  if (!isClientLoaded || (customerId && isDbCartLoading)) {
-    return <CartSkeleton itemCount={3} />;
-  }
+  // // 🟢 Show skeleton while client hydrates or DB cart loads
 
   // 🟢 4. UPDATE QUANTITY
   const handleQtyChange = async (item, delta) => {
@@ -158,7 +155,12 @@ export default function CartPage() {
   }, [itemsTotal, estimatedGST]);
 
   const deliveryFee = itemsTotal >= 1500 || itemsTotal === 0 ? 0 : 99;
+
   const grandTotal = itemsTotal + deliveryFee;
+
+  if (!isClientLoaded || (customerId && isDbCartLoading)) {
+    return <CartSkeleton itemCount={3} />;
+  }
 
   // Empty Cart View
   if (cartItems.length === 0) {

@@ -4,7 +4,7 @@ import { ToastContainer } from "react-toastify";
 import StoreProvider from "./store/StoreProvider";
 
 export const metadata = {
-  title: "My Store",
+  title: "Phonix Mobile",
   description: "E-commerce and Admin",
 };
 
