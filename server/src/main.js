@@ -7,22 +7,35 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
 
+  const allowedOrigins = [
+    'https://phonix-mobile.vercel.app',
+    'https://www.phonixmobile.store',
+    'https://phonixmobile.store',
+  ];
+
   // CORS Configuration
   app.enableCors({
-    origin: [
-      'https://phonix-mobile.vercel.app',
-      'http://localhost:3000',
-      'https://www.phonixmobile.store',
-      'http://localhost:8081',
-    ],
+    origin: (origin, callback) => {
+      // Allow mobile apps / Postman (no origin)
+      if (!origin) return callback(null, true);
+
+      // Allow any localhost, 127.0.0.1, or local network IP (for Expo Web & Phone)
+      if (
+        origin.startsWith('http://localhost:') ||
+        origin.startsWith('http://127.0.0.1:') ||
+        origin.startsWith('http://192.168.') ||
+        allowedOrigins.includes(origin)
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(new Error(`CORS blocked for origin: ${origin}`), false);
+    },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
-    allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
   const port = process.env.PORT || 5000;
-
-  // 👈 Added '0.0.0.0' for Render network binding
   await app.listen(port, '0.0.0.0');
   console.log(`🚀 Server running on port ${port}`);
 }
