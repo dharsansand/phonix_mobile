@@ -13,6 +13,7 @@ async function bootstrap() {
       'https://phonix-mobile.vercel.app',
       'http://localhost:3000',
       'https://www.phonixmobile.store',
+      'http://localhost:8081',
     ],
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
