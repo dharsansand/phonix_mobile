@@ -7,27 +7,35 @@ import WhyChooseUs from "../componses/WhyChooseUs";
 
 // 🟢 1. Next.js App Router SEO Metadata
 export const metadata = {
-  title: "Mobile Repair Tiruppur | PhonixMobile Service Center & Accessories",
+  title: "Best Mobile Repair in Tiruppur | Phonix Mobile Service",
   description:
-    "PhonixMobile - Trusted since 2016 for smartphone chip-level service, original display replacements, and premium mobile accessories in Tirupur.",
+    "Top-rated mobile repair in Tiruppur since 2016. 30-min screen & battery change, chip-level IC repair, 90-day warranty & accessories. Call or visit Tirupur!",
   keywords: [
-    "Phonix Mobile",
+    "Best Mobile Repair in Tiruppur",
+    "Mobile Service Center Tiruppur",
+    "Mobile Repair Tirupur",
+    "Phonix Mobile Tiruppur",
     "PhonixMobile Service Center & CustmKart",
-    "Mobile Service Tirupur",
-    "iPhone Service Tirupur",
-    "Display Replacement Tirupur",
+    "iPhone Service Tiruppur",
+    "Display Replacement Tiruppur",
+    "Motherboard Chip Level Repair Tiruppur",
     "Mobile Repair Shop Near Me",
     "Periyar Colony Mobile Shop",
+    "Mobile Accessories Tiruppur",
   ],
   alternates: {
-    canonical: "https://www.phonixmobile.store", // Ensure this is your correct domain
+    canonical: "https://www.phonixmobile.store/",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   openGraph: {
-    title: "PhonixMobile Service Center & CustmKart",
+    title: "Best Mobile Repair in Tiruppur | Phonix Mobile Service",
     description:
-      "Quality is our validity. Authorized multi-brand smartphone repair workshop in Tirupur.",
-    url: "https://www.phonixmobile.store",
-    siteName: "PhonixMobile",
+      "Top-rated mobile repair in Tiruppur since 2016. 30-min screen & battery change, chip-level IC repair, 90-day warranty & accessories.",
+    url: "https://www.phonixmobile.store/",
+    siteName: "Phonix Mobile",
     type: "website",
     locale: "en_IN",
     images: [
@@ -35,8 +43,17 @@ export const metadata = {
         url: "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
         width: 1200,
         height: 630,
-        alt: "PhonixMobile Service Center & CustmKart",
+        alt: "Phonix Mobile Service Center Tiruppur",
       },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best Mobile Repair in Tiruppur | Phonix Mobile Service",
+    description:
+      "30-min screen & battery replacement, chip-level IC repair, 90-day warranty & genuine accessories in Periyar Colony, Tirupur.",
+    images: [
+      "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
     ],
   },
 };
@@ -44,17 +61,23 @@ export const metadata = {
 export default function HomePage() {
   const storeSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "MobilePhoneStore",
     // 1. Use the exact name from Google Maps
     name: "PhonixMobile Service Center & CustmKart",
-    url: "https://www.phonixmobile.store",
+    url: "https://www.phonixmobile.store/",
     logo: "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
     image:
       "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
     description:
-      "No.1 mobile phone repair center and accessories store in Tirupur. Specializing in display replacements, chip-level service, and genuine accessories.",
+      "Top-rated mobile phone repair center and accessories store in Tiruppur (Tirupur). Specializing in display replacements, chip-level IC service, battery replacement, and genuine accessories since 2016.",
     telephone: "+917502634924",
     priceRange: "₹₹",
+    foundingDate: "2016",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "1250",
+    },
 
     // 2. LINK TO GOOGLE MAPS (This is what you asked for)
     sameAs: [

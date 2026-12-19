@@ -2,27 +2,30 @@ import AboutClient from "./AboutClient";
 
 // 🟢 1. Next.js 14/15 App Router SEO Metadata
 export const metadata = {
-  title:
-    "About Phonix Mobile | No.1 Smartphone Service & Accessories in Tirupur",
+  title: "About Phonix Mobile | Best Mobile Service Lab in Tiruppur",
   description:
-    "Learn about Phonix Mobile's journey since 2016 in Periyar Colony, Tirupur. Certified master technicians specializing in laser screen separation, chip-level micro-soldering, and OEM spare parts with a 90-day warranty.",
+    "Trusted in Tiruppur since 2016 with 50,000+ phones repaired. Certified chip-level lab, genuine OEM spares & 90-day warranty in Periyar Colony, Tirupur!",
   keywords: [
     "About Phonix Mobile",
+    "Best Mobile Service Center Tiruppur",
     "Mobile Service Center Tirupur",
-    "iPhone Repair Specialist Tirupur",
-    "Motherboard Repair Lab Tirupur",
+    "iPhone Repair Specialist Tiruppur",
+    "Motherboard Repair Lab Tiruppur",
     "Periyar Colony Mobile Repair",
-    "Genuine Mobile Spare Parts Tirupur",
-    "Phonix Mobile Story",
-    "Best Mobile Shop in Tirupur",
+    "Genuine Mobile Spare Parts Tiruppur",
+    "Best Mobile Shop in Tiruppur",
   ],
   alternates: {
     canonical: "https://www.phonixmobile.store/about",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "About Phonix Mobile | Quality Is Our Validity Since 2016",
+    title: "About Phonix Mobile | Best Mobile Service Lab in Tiruppur",
     description:
-      "Tirupur's premier multi-brand smartphone diagnostic lab and genuine accessories store. Over 50,000 devices successfully restored.",
+      "Trusted in Tiruppur since 2016 with 50,000+ phones repaired. Certified chip-level lab, genuine OEM spares & 90-day warranty.",
     url: "https://www.phonixmobile.store/about",
     siteName: "Phonix Mobile",
     type: "website",
@@ -32,15 +35,15 @@ export const metadata = {
         url: "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
         width: 1200,
         height: 630,
-        alt: "Phonix Mobile Diagnostic Workshop Tirupur",
+        alt: "Phonix Mobile Diagnostic Workshop Tiruppur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Phonix Mobile | No.1 Service in Tirupur",
+    title: "About Phonix Mobile | Best Mobile Service Lab in Tiruppur",
     description:
-      "Precision smartphone engineering, laser screen separation, and genuine spares with a 90-day warranty in Tirupur.",
+      "50,000+ phones repaired since 2016. Precision laser screen separation, IC rework & OEM spares with 90-day warranty in Tiruppur.",
     images: [
       "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
     ],

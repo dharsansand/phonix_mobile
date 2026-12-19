@@ -43,18 +43,23 @@ export async function generateMetadata({ params }) {
 
   if (!product) {
     return {
-      title: "Product Not Found | Phonix Mobile",
+      title: "Product Not Found | Phonix Mobile Tiruppur",
       description: "The requested product could not be found.",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
-  const metaTitle = product.meta_title || `${product.name} | Phonix Mobile`;
+  const metaTitle =
+    product.meta_title || `${product.name} in Tiruppur | Phonix Mobile`;
   const metaDesc =
     product.meta_description ||
-    `Shop ${product.name} at Phonix Mobile in Tirupur.`;
+    `Buy genuine ${product.name} at Phonix Mobile, Periyar Colony, Tiruppur. Tested OEM quality, fast pickup & best prices in Tirupur. Order online today!`;
   const metaKeywords =
     product.meta_keywords ||
-    `${product.name}, Phonix Mobile Accessories, Tirupur Mobile Spares, OEM Replacement Parts, Fast Chargers, iPhone Cases, Tempered Glass`;
+    `${product.name}, Phonix Mobile Accessories Tiruppur, Tirupur Mobile Spares, OEM Replacement Parts, Fast Chargers, iPhone Cases, Tempered Glass`;
 
   const primaryImage =
     product.productImage?.[0] ||
@@ -72,6 +77,10 @@ export async function generateMetadata({ params }) {
         : [],
     alternates: {
       canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
     openGraph: {
       title: metaTitle,

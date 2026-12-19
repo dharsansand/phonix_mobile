@@ -2,26 +2,31 @@ import ServicesClient from "./ServicesClient";
 
 // 🟢 1. Next.js 14/15 SEO Metadata
 export const metadata = {
-  title:
-    "Smartphone Repair Services & Before/After Cases | Phonix Mobile Tirupur",
+  title: "Mobile Repair Services in Tiruppur | Screen, Battery & IC",
   description:
-    "Explore real Before & After smartphone repair case studies from Phonix Mobile. Original display replacements, chip-level motherboard restorations, and battery replacements with a 90-day warranty in Periyar Colony, Tirupur.",
+    "Expert mobile repair services in Tiruppur: original screen replacement, battery swap, water damage & chip-level IC fixes, 90-day warranty. Book in Tirupur!",
   keywords: [
+    "Mobile Repair Services Tiruppur",
     "Mobile Repair Services Tirupur",
-    "Screen Replacement Before and After",
-    "iPhone Display Repair Tirupur",
+    "Screen Replacement Tiruppur",
+    "iPhone Display Repair Tiruppur",
     "Samsung Motherboard IC Fix",
-    "Broken Glass Separation Tirupur",
-    "Mobile Repair Warranty Tirupur",
-    "Phonix Mobile Repair Cases",
+    "Battery Replacement Tiruppur",
+    "Broken Glass Separation Tiruppur",
+    "Water Damage Phone Repair Tiruppur",
+    "Phonix Mobile Repair Services",
   ],
   alternates: {
     canonical: "https://www.phonixmobile.store/services",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Smartphone Repair Cases & Services | Phonix Mobile Tirupur",
+    title: "Mobile Repair Services in Tiruppur | Screen, Battery & IC",
     description:
-      "Interactive Before & After screen restorations, 4K microscope IC fixes, and genuine spares with 90-day warranty.",
+      "Original screen replacement, battery swap, water damage recovery & chip-level IC fixes with a 90-day warranty in Tirupur.",
     url: "https://www.phonixmobile.store/services",
     siteName: "Phonix Mobile",
     type: "website",
@@ -31,15 +36,15 @@ export const metadata = {
         url: "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
         width: 1200,
         height: 630,
-        alt: "Phonix Mobile Repair Services Case Studies",
+        alt: "Phonix Mobile Repair Services Tiruppur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Phonix Mobile Repair Services | Tirupur",
+    title: "Mobile Repair Services in Tiruppur | Screen, Battery & IC",
     description:
-      "Interactive Before & After smartphone repair case studies. Original display and chip-level restoration.",
+      "Original screen replacement, battery swap & chip-level IC repairs with 90-day warranty in Periyar Colony, Tirupur.",
     images: [
       "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
     ],

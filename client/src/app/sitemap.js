@@ -50,7 +50,7 @@ export default async function sitemap() {
       serviceRoutes = services
         .filter((item) => item.isActive !== false && item.isDelete !== true)
         .map((srv) => ({
-          url: `${BASE_URL}/services/${srv.slug || srv._id}`,
+          url: `${BASE_URL}/services/${encodeURIComponent(srv.slug || srv._id)}`,
           lastModified: srv.updatedAt || currentDate,
           changeFrequency: "weekly",
           priority: 0.85,
@@ -76,7 +76,7 @@ export default async function sitemap() {
       productRoutes = products
         .filter((prod) => prod.isActive !== false && prod.isdelete !== true)
         .map((prod) => ({
-          url: `${BASE_URL}/product/${prod.slug || prod._id}`,
+          url: `${BASE_URL}/product/${encodeURIComponent(prod.slug || prod._id)}`,
           lastModified: prod.updatedAt || currentDate,
           changeFrequency: "weekly",
           priority: 0.8,

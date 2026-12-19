@@ -2,24 +2,28 @@ import ContactClient from "./ContactClient";
 
 // 🟢 1. Next.js App Router SEO Metadata
 export const metadata = {
-  title: "Contact Phonix Mobile | Workshop & Support in Tirupur",
+  title: "Contact Phonix Mobile Tiruppur | Call or Book a Repair",
   description:
-    "Contact Phonix Mobile for instant smartphone repair estimates, display replacements, battery service, and genuine accessories in Periyar Colony, Tirupur. Call +91 7502634924 or chat on WhatsApp.",
+    "Need fast mobile repair in Tiruppur? Visit Phonix Mobile, Periyar Colony (9:30 AM–9:30 PM) or call +91 7502634924 for an instant free repair estimate!",
   keywords: [
     "Contact Phonix Mobile",
-    "Mobile Service Center Tirupur Address",
-    "Phonix Mobile Phone Number",
+    "Mobile Service Center Tiruppur Address",
+    "Mobile Service Center Tirupur Phone Number",
     "Periyar Colony Mobile Shop",
-    "iPhone Repair Contact Tirupur",
-    "WhatsApp Mobile Repair Estimate",
+    "iPhone Repair Contact Tiruppur",
+    "WhatsApp Mobile Repair Estimate Tiruppur",
   ],
   alternates: {
     canonical: "https://www.phonixmobile.store/contact",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Contact Phonix Mobile | Get Instant Repair Estimates",
+    title: "Contact Phonix Mobile Tiruppur | Call or Book a Repair",
     description:
-      "Visit our service center in Periyar Colony, Tirupur or get an instant diagnostic quote via WhatsApp: +91 7502634924.",
+      "Visit our mobile repair lab in Periyar Colony, Tirupur or get an instant free estimate on WhatsApp: +91 7502634924.",
     url: "https://www.phonixmobile.store/contact",
     siteName: "Phonix Mobile",
     type: "website",
@@ -29,8 +33,17 @@ export const metadata = {
         url: "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
         width: 1200,
         height: 630,
-        alt: "Contact Phonix Mobile Tirupur",
+        alt: "Contact Phonix Mobile Tiruppur",
       },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Phonix Mobile Tiruppur | Call or Book a Repair",
+    description:
+      "Open daily 9:30 AM–9:30 PM in Periyar Colony, Tirupur. Call +91 7502634924 for instant mobile repair quotes.",
+    images: [
+      "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
     ],
   },
 };

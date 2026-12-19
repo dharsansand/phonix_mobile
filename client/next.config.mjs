@@ -13,6 +13,22 @@ const nextConfig = {
   experimental: {
     inlineCss: true, // needs Next.js 15.3 or newer
   },
+  trailingSlash: false,
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "phonixmobile.store",
+          },
+        ],
+        destination: "https://www.phonixmobile.store/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

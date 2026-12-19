@@ -16,5 +16,6 @@ export default function robots() {
       },
     ],
     sitemap: "https://www.phonixmobile.store/sitemap.xml",
+    host: "https://www.phonixmobile.store",
   };
 }

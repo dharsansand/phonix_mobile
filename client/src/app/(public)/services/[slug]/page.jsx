@@ -22,46 +22,67 @@ async function getServiceData(slug) {
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const slug = resolvedParams?.slug;
+  const rawSlug = resolvedParams?.slug || "";
+  const slug = decodeURIComponent(rawSlug);
 
   const service = await getServiceData(slug);
 
   if (!service) {
     return {
-      title: "Service Details | Phonix Mobile Tirupur",
-      description: "Smartphone repair and restoration services in Tirupur.",
+      title: "Service Not Found | Phonix Mobile Tiruppur",
+      description: "The requested mobile repair service could not be found.",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
-  const cleanDesc = service.desc?.replace(/<[^>]*>?/gm, "").slice(0, 160) || "";
+  const canonicalUrl = `https://www.phonixmobile.store/services/${encodeURIComponent(slug)}`;
+  const metaTitle =
+    service.meta_title ||
+    `${service.title} in Tiruppur | Phonix Mobile`;
+  const metaDesc =
+    service.meta_description ||
+    `Get certified ${service.title} for ${service.device || "all smartphones"} at Phonix Mobile, Tiruppur. ${service.turnaround || "Fast turnaround"} & ${service.warranty || "90-day warranty"}. Call +91 7502634924!`;
+  const primaryImg =
+    service.afterImg ||
+    "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png";
 
   return {
-    title:
-      service.meta_title ||
-      `${service.title} (${service.device || "Mobile"}) | Phonix Mobile`,
-    description:
-      service.meta_description ||
-      `Get certified ${service.title} for ${service.device} at Phonix Mobile, Tirupur. Turnaround: ${service.turnaround || "Fast"}, Warranty: ${service.warranty || "Available"}.`,
+    title: metaTitle,
+    description: metaDesc,
     keywords:
       service.meta_keywords ||
-      `${service.title}, ${service.device} repair, Tirupur mobile service`,
+      `${service.title}, ${service.device || "Mobile"} repair Tiruppur, Tirupur mobile service, Phonix Mobile`,
     alternates: {
-      canonical: `https://www.phonixmobile.store/services/${slug}`,
+      canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
     openGraph: {
-      title: service.meta_title || service.title,
-      description: cleanDesc,
-      url: `https://www.phonixmobile.store/services/${slug}`,
+      title: metaTitle,
+      description: metaDesc,
+      url: canonicalUrl,
+      siteName: "Phonix Mobile",
+      type: "website",
+      locale: "en_IN",
       images: [
         {
-          url:
-            service.afterImg ||
-            "https://res.cloudinary.com/dujuxbpv3/image/upload/v1790317185/ChatGPT_Image_Sep_25_2026_11_49_04_AM_fkbitc.png",
+          url: primaryImg,
           width: 1200,
           height: 630,
           alt: service.title,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: metaTitle,
+      description: metaDesc,
+      images: [primaryImg],
     },
   };
 }
