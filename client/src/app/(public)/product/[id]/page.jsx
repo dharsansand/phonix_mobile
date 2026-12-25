@@ -6,7 +6,8 @@ async function fetchProductForSeo(identifier) {
   if (!identifier || identifier.trim() === "") return null;
 
   const baseUrl =
-    process.env.NEXT_PUBLIC_API_URL || "https://phonix-mobile-8iv4.onrender.com/api";
+    process.env.NEXT_PUBLIC_API_URL ||
+    "https://phonix-mobile-je2w.onrender.com/api";
 
   try {
     const cleanId = decodeURIComponent(identifier).trim();

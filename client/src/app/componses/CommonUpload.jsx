@@ -55,7 +55,9 @@ const CommonUpload = ({
     }
 
     const currentVal =
-      existingImages !== undefined ? existingImages : getIn(formik?.values, name);
+      existingImages !== undefined
+        ? existingImages
+        : getIn(formik?.values, name);
 
     if (!currentVal || (Array.isArray(currentVal) && currentVal.length === 0)) {
       setFileList([]);

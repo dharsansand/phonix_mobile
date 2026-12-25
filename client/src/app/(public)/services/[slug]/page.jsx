@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import ServiceDetailClient from "./ServiceDetailClient";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://phonix-mobile-8iv4.onrender.com/api";
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://phonix-mobile-je2w.onrender.com/api";
 
 // 🟢 Helper function to fetch data (Used by both Metadata and Page)
 // Next.js automatically deduplicates these requests, so it's efficient.
@@ -40,8 +41,7 @@ export async function generateMetadata({ params }) {
 
   const canonicalUrl = `https://www.phonixmobile.store/services/${encodeURIComponent(slug)}`;
   const metaTitle =
-    service.meta_title ||
-    `${service.title} in Tiruppur | Phonix Mobile`;
+    service.meta_title || `${service.title} in Tiruppur | Phonix Mobile`;
   const metaDesc =
     service.meta_description ||
     `Get certified ${service.title} for ${service.device || "all smartphones"} at Phonix Mobile, Tiruppur. ${service.turnaround || "Fast turnaround"} & ${service.warranty || "90-day warranty"}. Call +91 7502634924!`;
